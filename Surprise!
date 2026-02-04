@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Proposal 💖</title>
+
+<style>
+:root {
+  --pink: #f8c8dc;
+  --soft-pink: #fdecef;
+  --red: #d6336c;
+  --offwhite: #fffaf7;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Georgia", serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, var(--soft-pink), var(--offwhite));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Card */
+.card {
+  background: var(--offwhite);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(214, 51, 108, 0.25);
+  text-align: center;
+  max-width: 520px;
+  width: 90%;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: var(--red);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+/* Sparkle glow */
+.sparkle {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 6px #ffb6d9, 0 0 12px #ffcbe4;
+  }
+  to {
+    text-shadow: 0 0 16px #ff5fa2, 0 0 30px #ff8ac7;
+  }
+}
+
+/* Secret message */
+.secret {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  color: var(--red);
+  animation: fadeIn 2s ease forwards;
+  text-shadow: 0 0 8px #ffb6d9;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+p {
+  color: #5a2a3a;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.signature {
+  margin-top: 20px;
+  font-style: italic;
+  color: var(--red);
+}
+
+.buttons {
+  margin-top: 30px;
+  position: relative;
+  height: 90px;
+}
+
+button {
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#yesBtn {
+  background: var(--red);
+  color: white;
+  font-weight: bold;
+}
+
+#noBtn {
+  background: var(--pink);
+  color: #5a2a3a;
+  position: absolute;
+  left: 55%;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.6);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_42c4a1f60c.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h1 id="petName" class="sparkle">To My dearest Soodhu ♥️</h1>
+
+  <!-- Secret Easter Egg -->
+  <div id="secretLove" class="secret hidden">
+    I love you… more than this code can ever say ♥️
+  </div>
+
+  <p>
+    What began as mere admiration<br>
+    has grown into something far more sincere,<br>
+    far more tender… and far more dangerous to deny.
+  </p>
+
+  <p>
+    It is you whom I wish beside me,<br>
+    not merely today, but in every quiet moment I dare imagine.
+  </p>
+
+  <p>
+    So, may I claim the honour of your affection this Valentine’s Day?
+  </p>
+
+  <div class="signature">~ Yours exclusively, Sanyu ♥️</div>
+
+  <div class="buttons">
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+  <h1>💖</h1>
+  <p>
+    Thanks for choosing the only appropriate answer,<br>
+    it's my honour to have you as my Valentine ♥️
+  </p>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const music = document.getElementById("bgMusic");
+const petName = document.getElementById("petName");
+const secretLove = document.getElementById("secretLove");
+
+/* No button runs away */
+function moveNo() {
+  const x = Math.random() * 300 - 150;
+  const y = Math.random() * 120 - 60;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+/* YES click */
+yesBtn.addEventListener("click", () => {
+  music.play();
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+  heartConfetti();
+});
+
+/* Heart confetti */
+function heartConfetti() {
+  for (let i = 0; i < 40; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "♥️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-20px";
+    heart.style.fontSize = Math.random() * 20 + 18 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+}
+
+/* Secret Easter Egg: double-click name */
+petName.addEventListener("dblclick", () => {
+  secretLove.classList.remove("hidden");
+  secretSparkles();
+});
+
+/* Secret sparkles */
+function secretSparkles() {
+  for (let i = 0; i < 15; i++) {
+    const spark = document.createElement("div");
+    spark.innerHTML = "💗";
+    spark.style.position = "absolute";
+    spark.style.left = Math.random() * 100 + "vw";
+    spark.style.top = Math.random() * 100 + "vh";
+    spark.style.fontSize = "14px";
+    spark.style.opacity = "0.8";
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 1500);
+  }
+}
+</script>
+
+</body>
+</html>
